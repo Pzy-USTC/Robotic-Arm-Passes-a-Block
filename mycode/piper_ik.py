@@ -2,11 +2,12 @@
 
 import argparse
 import math
+from pathlib import Path
 import xml.etree.ElementTree as ET
 
 import numpy as np
 
-URDF_PATH = "/home/s10orin/piper_pickup_deploy/urdf/piper_description.urdf"
+URDF_PATH = str(Path(__file__).resolve().parents[1] / "urdf" / "piper_description.urdf")
 CHAIN = ["joint1", "joint2", "joint3", "joint4", "joint5", "joint6"]
 
 

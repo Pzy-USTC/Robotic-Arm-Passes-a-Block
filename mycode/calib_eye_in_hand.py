@@ -7,6 +7,7 @@ taken from FK of the grasp pose). Model: warped = H_fixed * project(K, T_base_6(
 import glob
 import math
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -18,7 +19,7 @@ from piper_ik import PiperKinematics, _rpy_to_mat
 
 ROOT = "/home/s10orin/datasets/orange_cube_to_silver"
 JOINT_FACTOR = 57324.840764
-FX, FY, CX, CY = <intrinsics>
+FX, FY, CX, CY = 604.58, 604.24, 329.0, 248.37
 H_WARP = torch.tensor(np.load("/home/s10orin/piper_pickup_deploy/mycode/H_fixed.npy"), dtype=torch.float64)
 
 KIN = PiperKinematics()
@@ -133,7 +134,8 @@ def main():
     print("BEST rmse=%.1f px zc=%.3f" % (rmse, zc))
     print("rvec", np.round(rvec.numpy(), 4), "tvec", np.round(tvec.numpy(), 4))
     print("per-pair px err", np.round(err.numpy(), 1), "areas", areas.astype(int))
-    np.savez("/home/s10orin/piper_pickup_deploy/mycode/eye_in_hand.npz", rvec=rvec.numpy(), tvec=tvec.numpy(), z_cube=zc,
+    # Demo estimates lack the calibrated K and board pose needed by EyeInHand.
+    np.savez(Path(__file__).with_name("eye_in_hand_demo.npz"), rvec=rvec.numpy(), tvec=tvec.numpy(), z_cube=zc,
              fx=FX, fy=FY, cx=CX, cy=CY)
 
 

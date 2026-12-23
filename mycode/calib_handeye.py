@@ -9,6 +9,7 @@ import argparse
 import math
 import sys
 import time
+from pathlib import Path
 
 import cv2
 import numpy as np
@@ -21,7 +22,7 @@ import piper_run_policy as P
 from piper_ik import PiperKinematics, _rpy_to_mat
 
 SERIAL = "<D435I_SERIAL>"
-OUT = "/home/s10orin/piper_pickup_deploy/mycode/eye_in_hand.npz"
+OUT = str(Path(__file__).resolve().with_name("eye_in_hand.npz"))
 
 POSES = [
     (0.00, 0.00, 0.00, 0.00, 0.00, 0.00),
